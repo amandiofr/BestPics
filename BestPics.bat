@@ -1,4 +1,4 @@
 @echo off
-rem Glisser-deposer un dossier de photos sur ce fichier, ou double-cliquer pour choisir le dossier.
+rem Double-cliquer : une fenetre demande le dossier de photos (et s'il faut traiter les sous-dossiers).
 "%~dp0.venv\Scripts\python.exe" "%~dp0bestpics.py" %*
 pause
