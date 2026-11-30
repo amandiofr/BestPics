@@ -1,16 +1,16 @@
-# BestPics
+# BestBirdPics
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/amandiofr)
 
-A Windows tool for bird photographers. Pick the folder of a photo outing (RAW or JPEG, a few hundred shots) and it copies the best pictures into a `BestPics` sub-folder: sharp, close, eye visible, and only the best frame of each burst.
+A Windows tool for bird photographers. Pick the folder of a photo outing (RAW or JPEG, a few hundred shots) and it copies the best pictures into a `BestBirdPics` sub-folder: sharp, close, eye visible, and only the best frame of each burst.
 
-BestPics speaks English or French, following your Windows language.
+BestBirdPics speaks English or French, following your Windows language.
 
-## Why BestPics?
+## Why BestBirdPics?
 
 After an outing you come home with 500 photos: many are blurry, the bird has turned its head or fallen asleep, and bursts give you twenty nearly identical frames. Sorting them by hand takes an evening.
 
-BestPics looks at each photo the way a bird photographer would:
+BestBirdPics looks at each photo the way a bird photographer would:
 
 | What it checks | How |
 |---|---|
@@ -26,31 +26,31 @@ Your files are never changed: the original RAW is copied as is, together with it
 
 ## Install
 
-1. Download `BestPics.zip`: [click here](https://github.com/amandiofr/BestPics/releases/latest/download/BestPics.zip).
-2. Unzip it where you want to keep it, for example in `Documents\BestPics`.
+1. Download `BestBirdPics.zip`: [click here](https://github.com/amandiofr/BestBirdPics/releases/latest/download/BestBirdPics.zip).
+2. Unzip it where you want to keep it, for example in `Documents\BestBirdPics`.
 3. Double-click `install.bat`.
 
-The installer sets up everything by itself: Python if it is missing, the libraries and the AI models (about 2 GB to download, 3 GB on disk, 10 to 20 minutes depending on your connection). At the end, a **BestPics** icon appears on your desktop.
+The installer sets up everything by itself: Python if it is missing, the libraries and the AI models (about 2 GB to download, 3 GB on disk, 10 to 20 minutes depending on your connection). At the end, a **BestBirdPics** icon appears on your desktop.
 
-> No graphics card needed: BestPics runs on the processor. Windows 10 or 11.
+> No graphics card needed: BestBirdPics runs on the processor. Windows 10 or 11.
 
 To uninstall it: delete the folder and the desktop icon.
 
 ## Use
 
-1. **Double-click the BestPics icon** on the desktop and **pick the folder** of your outing. BestPics checks that it does contain photos; if not, it tells you and lets you pick another one.
-2. **Sub-folders**: if some sub-folders also contain photos, BestPics lists them and asks whether to process them too, or only the chosen folder. Each folder processed gets its own `BestPics` sub-folder.
+1. **Double-click the BestBirdPics icon** on the desktop and **pick the folder** of your outing. BestBirdPics checks that it does contain photos; if not, it tells you and lets you pick another one.
+2. **Sub-folders**: if some sub-folders also contain photos, BestBirdPics lists them and asks whether to process them too, or only the chosen folder. Each folder processed gets its own `BestBirdPics` sub-folder.
 3. **Wait**: about 3 seconds per photo on a laptop, so roughly 25 minutes for 500 photos. A window shows the progress.
-4. **Look at the result**: the chosen photos are in the `BestPics` sub-folder, and a report opens in your browser. It shows every photo, grouped by burst, with its score, the bird framed in yellow and the reason it was kept or left out. When several folders were processed, a summary links to each report.
+4. **Look at the result**: the chosen photos are in the `BestBirdPics` sub-folder, and a report opens in your browser. It shows every photo, grouped by burst, with its score, the bird framed in yellow and the reason it was kept or left out. When several folders were processed, a summary links to each report.
 
 Running it again on the same folder is instant: the analysis is remembered, only the choice is redone.
 
 ## Options
 
-For more control, run it from a command prompt in the BestPics folder:
+For more control, run it from a command prompt in the BestBirdPics folder:
 
 ```
-.venv\Scripts\python bestpics.py "D:\Photos\2026-11-22 Marsh" --min-score 65 --max 40
+.venv\Scripts\python bestbirdpics.py "D:\Photos\2026-11-22 Marsh" --min-score 65 --max 40
 ```
 
 | Option | Effect |

@@ -1,8 +1,8 @@
-"""BestPics - sélectionne les meilleures photos d'oiseaux d'un répertoire.
+"""BestBirdPics - sélectionne les meilleures photos d'oiseaux d'un répertoire.
 
 Usage :
-    python bestpics.py <dossier> [options]
-    python bestpics.py            (ouvre une fenêtre pour choisir le dossier,
+    python bestbirdpics.py <dossier> [options]
+    python bestbirdpics.py            (ouvre une fenêtre pour choisir le dossier,
                                    et demande s'il faut aussi traiter les sous-dossiers)
 
 Pour chaque photo (RAW ou JPEG) :
@@ -11,7 +11,7 @@ Pour chaque photo (RAW ou JPEG) :
   - taille de l'oiseau dans l'image (proximité)
   - pose / œil visible, absence de branches devant, qualité générale (CLIP)
 Puis regroupement des rafales / photos qui se ressemblent : on garde la meilleure.
-Les fichiers retenus (RAW + JPEG jumeau + .xmp) sont copiés dans <dossier>/BestPics,
+Les fichiers retenus (RAW + JPEG jumeau + .xmp) sont copiés dans <dossier>/BestBirdPics,
 avec un rapport HTML (rapport.html) qui explique chaque choix.
 """
 from __future__ import annotations
@@ -44,9 +44,10 @@ RAW_EXTS = {".cr2", ".cr3", ".crw", ".nef", ".nrw", ".arw", ".srf", ".sr2", ".or
             ".raf", ".dng", ".pef", ".srw", ".x3f", ".3fr", ".iiq", ".rwl", ".erf", ".mef"}
 JPG_EXTS = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp"}
 SIDECAR_EXTS = {".xmp", ".pp3", ".dop"}
-OUT_DIR = "BestPics"
-CACHE_NAME = ".bestpics_cache.json"
-MANIFEST_NAME = ".bestpics_manifest.json"
+OUT_DIR = "BestBirdPics"
+OUT_DIRS_ALL = {OUT_DIR, "BestPics"}   # « BestPics » : nom des dossiers de sortie avant le renommage
+CACHE_NAME = ".bestbirdpics_cache.json"
+MANIFEST_NAME = ".bestbirdpics_manifest.json"
 ANALYSIS_MAX = 2400          # côté long max de l'image analysée
 CACHE_VERSION = 8
 
@@ -134,10 +135,10 @@ MSG = {
         "dlg_also_n": "{n} sous-dossiers contiennent aussi des photos ({np}) :",
         "dlg_none_1": "« {name} » ne contient pas de photo directement, mais 1 sous-dossier en contient ({np}) :",
         "dlg_none_n": "« {name} » ne contient pas de photo directement, mais {n} sous-dossiers en contiennent ({np}) :",
-        "dlg_own": "Chaque dossier traité aura son propre sous-dossier BestPics.",
+        "dlg_own": "Chaque dossier traité aura son propre sous-dossier BestBirdPics.",
         "btn_all": "Ce dossier et ses sous-dossiers", "btn_this": "Seulement ce dossier",
         "btn_subs": "Traiter les sous-dossiers", "btn_other": "Choisir un autre dossier", "btn_cancel": "Annuler",
-        "pick_title": "BestPics – choisir le dossier de photos",
+        "pick_title": "BestBirdPics – choisir le dossier de photos",
         "searching": "Recherche des photos dans {f}...",
         "no_photo_dlg": "Aucune photo dans « {name} », ni dans ses sous-dossiers.\n\nChoisissez un autre dossier.",
         "folder_head": "=== {f} : {np}",
@@ -207,10 +208,10 @@ MSG = {
         "dlg_also_n": "{n} sub-folders also contain photos ({np}):",
         "dlg_none_1": "“{name}” contains no photos itself, but 1 sub-folder does ({np}):",
         "dlg_none_n": "“{name}” contains no photos itself, but {n} sub-folders do ({np}):",
-        "dlg_own": "Each folder processed will get its own BestPics sub-folder.",
+        "dlg_own": "Each folder processed will get its own BestBirdPics sub-folder.",
         "btn_all": "This folder and its sub-folders", "btn_this": "This folder only",
         "btn_subs": "Process the sub-folders", "btn_other": "Pick another folder", "btn_cancel": "Cancel",
-        "pick_title": "BestPics – pick the photo folder",
+        "pick_title": "BestBirdPics – pick the photo folder",
         "searching": "Looking for photos in {f}...",
         "no_photo_dlg": "No photos in “{name}”, nor in its sub-folders.\n\nPlease pick another folder.",
         "folder_head": "=== {f}: {np}",
@@ -710,7 +711,7 @@ def copy_kept(folder: Path, shots: list[Shot], dry: bool) -> int:
     out = folder / OUT_DIR
     out.mkdir(exist_ok=True)
     man = out / MANIFEST_NAME
-    # retire les copies d'une exécution précédente (seulement celles faites par BestPics)
+    # retire les copies d'une exécution précédente (seulement celles faites par BestBirdPics)
     if man.exists():
         try:
             for f in json.loads(man.read_text(encoding="utf-8")):
@@ -810,8 +811,8 @@ body.only-kept figure.rej{display:none}body.only-kept .group:not(:has(figure.kep
     stat = t("report_stat", kp=tp("p_kept", len(kept)), n=len(shots), sc=tp("p_scenes", len(groups)),
              m=f"{args.min_score:.0f}", t=f"{elapsed / 60:.1f}")
     page = f"""<!doctype html><html lang="{LANG}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>BestPics – {html.escape(folder.name)}</title>
-<style>{css}</style></head><body><header><h1>BestPics — {html.escape(folder.name)}</h1>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BestBirdPics – {html.escape(folder.name)}</title>
+<style>{css}</style></head><body><header><h1>BestBirdPics — {html.escape(folder.name)}</h1>
 <span class="stat">{stat}</span>
 <label><input type="checkbox" onchange="document.body.classList.toggle('only-kept',this.checked)"> {t("only_kept")}</label>
 </header><main>{"".join(sections)}</main></body></html>"""
@@ -821,10 +822,10 @@ body.only-kept figure.rej{display:none}body.only-kept .group:not(:has(figure.kep
 
 # --------------------------------------------------------------------------- choix du dossier
 def scan_photo_folders(root: Path) -> list[tuple[Path, int]]:
-    """Sous-dossiers (tous niveaux) contenant des photos, sans les dossiers BestPics ni cachés."""
+    """Sous-dossiers (tous niveaux) contenant des photos, sans les dossiers BestBirdPics ni cachés."""
     found = []
     for dirpath, dirnames, _ in os.walk(root):
-        dirnames[:] = sorted(d for d in dirnames if d != OUT_DIR and not d.startswith("."))
+        dirnames[:] = sorted(d for d in dirnames if d not in OUT_DIRS_ALL and not d.startswith("."))
         p = Path(dirpath)
         if p == root:
             continue
@@ -838,7 +839,7 @@ def scan_photo_folders(root: Path) -> list[tuple[Path, int]]:
 
 
 def _set_icon(win) -> None:
-    ico = Path(__file__).with_name("bestpics.ico")
+    ico = Path(__file__).with_name("bestbirdpics.ico")
     try:
         if ico.exists():
             win.iconbitmap(default=str(ico))
@@ -865,7 +866,7 @@ def _ask_subfolders(root, folder: Path, n: int, subs: list[tuple[Path, int]]) ->
 
     result = {"v": ""}
     win = tk.Toplevel(root)
-    win.title("BestPics")
+    win.title("BestBirdPics")
     _set_icon(win)
     win.attributes("-topmost", True)
     win.resizable(False, False)
@@ -920,7 +921,7 @@ def choose_folders_gui() -> tuple[Path | None, list[Path]]:
             n = len(find_shots(folder))
             subs = scan_photo_folders(folder)
             if not n and not subs:
-                messagebox.showwarning("BestPics", t("no_photo_dlg", name=folder.name), parent=root)
+                messagebox.showwarning("BestBirdPics", t("no_photo_dlg", name=folder.name), parent=root)
                 continue
             if not subs:
                 return folder, [folder]
@@ -1026,7 +1027,7 @@ def write_summary(top: Path, results: list[dict]) -> Path:
     kept = sum(r["kept"] for r in results)
     total = sum(r["total"] for r in results)
     page = f"""<!doctype html><html lang="{LANG}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>BestPics – {t("sum_title")}</title><style>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BestBirdPics – {t("sum_title")}</title><style>
 :root{{--bg:#f6f5f2;--fg:#1d1d1b;--muted:#6b6a66;--card:#fff;--line:#e2e0da;--link:#2f6f3e}}
 @media (prefers-color-scheme:dark){{:root{{--bg:#161615;--fg:#ecebe7;--muted:#9c9a94;--card:#222220;--line:#33322f;--link:#7fcf95}}}}
 body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,Segoe UI,sans-serif;padding:24px 16px}}
@@ -1034,7 +1035,7 @@ main{{max-width:760px;margin:0 auto}}h1{{font-size:22px;margin:0 0 4px}}p{{color
 table{{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}}
 th,td{{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}}th{{color:var(--muted);font-weight:600;font-size:13px}}
 td:not(:first-child),th:not(:first-child){{text-align:right;width:90px}}a{{color:var(--link);font-weight:600}}
-</style></head><body><main><h1>BestPics — {html.escape(top.name)}</h1>
+</style></head><body><main><h1>BestBirdPics — {html.escape(top.name)}</h1>
 <p>{t("sum_text", kp=tp("p_kept", kept), n=total, f=len(results))}</p>
 <table><tr><th>{cols[0]}</th><th>{cols[1]}</th><th>{cols[2]}</th></tr>{"".join(rows)}</table></main></body></html>"""
     out.write_text(page, encoding="utf-8")

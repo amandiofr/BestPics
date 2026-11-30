@@ -1,4 +1,4 @@
-"""Dessine l'icône BestPics (mêmes formes que bestpics.svg) en PNG et ICO."""
+"""Dessine l'icône BestBirdPics (mêmes formes que bestbirdpics.svg) en PNG et ICO."""
 from PIL import Image, ImageDraw
 S = 1024; k = S / 56
 def P(pts): return [(x * k, y * k) for x, y in pts]
@@ -19,5 +19,5 @@ d.line(P([(14, 46), (44, 46)]), fill="#a5d6a7", width=int(2.5 * k))
 for x in (14, 44): d.ellipse(P([(x - 1.25, 44.75), (x + 1.25, 47.25)]), fill="#a5d6a7")
 d.polygon(P([(43, 7), (45.1, 11.6), (50.1, 12.2), (46.4, 15.6), (47.4, 20.5), (43, 18), (38.6, 20.5), (39.6, 15.6), (35.9, 12.2), (40.9, 11.6)]), fill="#ffd54f")
 im = im.resize((256, 256), Image.LANCZOS)
-im.save("art/bestpics.png")
-im.save("bestpics.ico", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+im.save("art/bestbirdpics.png")
+im.save("bestbirdpics.ico", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
